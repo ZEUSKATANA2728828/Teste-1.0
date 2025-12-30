@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scripts Hub</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 600px;
+        background: #111;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.8);
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        color: #00ffcc;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        background: linear-gradient(135deg, #00ffcc, #00bfa5);
+        color: #000;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.03);
+        box-shadow: 0 0 15px #00ffcc;
+    }
+
+    .box {
+        display: none;
+        margin-top: 15px;
+        text-align: left;
+    }
+
+    pre {
+        background: #000;
+        padding: 15px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 13px;
+        color: #00ffcc;
+    }
+
+    .copy-btn {
+        background: #1e1e1e;
+        color: #00ffcc;
+        margin-top: 10px;
+    }
+
+    footer {
+        margin-top: 15px;
+        font-size: 12px;
+        color: #777;
+        text-align: center;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔥 Scripts Hub</h1>
+
+    <button onclick="toggle('scripts')">SCRIPT</button>
+
+    <div id="scripts" class="box">
+        <button onclick="toggle('fps')">FPS BOOST</button>
+        <button onclick="toggle('stretch')">ESTICADO DE TELA</button>
+    </div>
+
+    <!-- FPS BOOST -->
+    <div id="fps" class="box">
+        <pre id="fpsText">-- Made by RIP#6666
+_G.Settings = {
+    Players = {
+        ["Ignore Me"] = true,
+        ["Ignore Others"] = true
+    },
+    Meshes = {
+        Destroy = false,
+        LowDetail = true
+    },
+    Images = {
+        Invisible = true,
+        LowDetail = false,
+        Destroy = false
+    },
+    ["No Particles"] = true,
+    ["No Camera Effects"] = true,
+    ["No Explosions"] = true,
+    ["No Clothes"] = true,
+    ["Low Water Graphics"] = true,
+    ["No Shadows"] = true,
+    ["Low Rendering"] = true,
+    ["Low Quality Parts"] = true
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/CasperFlyModz/discord.gg-rips/main/FPSBooster.lua"))()</pre>
+
+        <button class="copy-btn" onclick="copy('fpsText')">📋 COPIAR</button>
+    </div>
+
+    <!-- ESTICADO -->
+    <div id="stretch" class="box">
+        <pre id="stretchText">getgenv().Resolution = { [".gg/scripters"] = 0.65 }
+
+local Camera = workspace.CurrentCamera
+
+if getgenv().gg_scripters == nil then
+game:GetService("RunService").RenderStepped:Connect(function()
+Camera.CFrame = Camera.CFrame * CFrame.new(
+0, 0, 0,
+1, 0, 0,
+0, getgenv().Resolution[".gg/scripters"], 0,
+0, 0, 1)
+end)
+end
+
+getgenv().gg_scripters = "Aori0001"</pre>
+
+        <button class="copy-btn" onclick="copy('stretchText')">📋 COPIAR</button>
+    </div>
+
+    <footer>
+        Feito com ❤️ • GitHub Pages
+    </footer>
+</div>
+
+<script>
+function toggle(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function copy(id) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text);
+    alert("Script copiado com sucesso!");
+}
+</script>
+
+</body>
+</html>
